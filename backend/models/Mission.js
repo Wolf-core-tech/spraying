@@ -17,7 +17,34 @@ const FarmerItemSchema = new mongoose.Schema({
   completedAcres: { type: Number, default: 0 },
   completedTanks: { type: Number, default: 0 },
   isCompleted: { type: Boolean, default: false },
+  pendingReason: { type: String, trim: true },
+  completedAt: { type: Date },
   geotagPhoto: GeotagPhotoSchema,
+});
+
+const PendingTaskSchema = new mongoose.Schema({
+  farmerName: { type: String, required: true },
+  location: { type: String, required: true },
+  reason: { type: String, required: true },
+});
+
+const CompletionReportSchema = new mongoose.Schema({
+  pilotName: { type: String, required: true },
+  status: { type: String, enum: ['completed', 'partial'], required: true },
+  totalTasks: { type: Number, required: true },
+  completedFarmers: { type: Number, required: true },
+  pendingFarmers: { type: Number, required: true },
+  totalAcres: { type: Number, required: true },
+  totalTanks: { type: Number, required: true },
+  plannedTanks: { type: Number, required: true },
+  pendingTasks: [PendingTaskSchema],
+  geotagPhoto: { type: GeotagPhotoSchema, required: true },
+  recipientRoles: {
+    type: [String],
+    enum: ['sales_officer', 'field_officer', 'owner_admin', 'admin'],
+    required: true,
+  },
+  submittedAt: { type: Date, default: Date.now },
 });
 
 const MissionSchema = new mongoose.Schema(
@@ -34,6 +61,7 @@ const MissionSchema = new mongoose.Schema(
       default: 'In Progress',
     },
     farmers: [FarmerItemSchema],
+    completionReports: [CompletionReportSchema],
   },
   { timestamps: true }
 );

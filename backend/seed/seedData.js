@@ -35,6 +35,14 @@ const seedMongoDB = async () => {
       company: 'AgriSolutions',
     });
 
+    await User.create({
+      name: 'Priya Sharma',
+      email: 'priya.sales@agrisolutions.com',
+      role: 'sales_officer',
+      phone: '+91 98765 43212',
+      company: 'AgriSolutions',
+    });
+
     const ownerRamanathan = await User.create({
       name: 'V. Ramanathan',
       email: 'owner@agrisolutions.com',

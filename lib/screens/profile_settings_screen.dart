@@ -5,7 +5,9 @@ import '../widgets/custom_app_bar.dart';
 import 'role_selection_screen.dart';
 
 class ProfileSettingsScreen extends StatefulWidget {
-  const ProfileSettingsScreen({super.key});
+  final bool isPilot;
+
+  const ProfileSettingsScreen({super.key, this.isPilot = false});
 
   @override
   State<ProfileSettingsScreen> createState() => _ProfileSettingsScreenState();
@@ -122,78 +124,82 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Role Switcher Button
-              ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const RoleSelectionScreen(),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.switch_account_outlined),
-                label: const Text('Switch Role (Pilot / Officer / Owner)'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primaryGreen,
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                ),
-              ),
-              const SizedBox(height: 20),
-
-              // Rate Configuration (Admin / Owner setting)
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppTheme.borderLight),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Billing Rates Configuration (Admin/Owner)',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textDark,
+              if (!widget.isPilot) ...[
+                ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const RoleSelectionScreen(),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    const Text(
-                      'Set standard rate used to calculate revenue and farmer billing tickets.',
-                      style: TextStyle(fontSize: 11, color: AppTheme.textMuted),
-                    ),
-                    const SizedBox(height: 14),
-                    TextField(
-                      controller: _rateController,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Standard Rate per Tank (₹)',
-                        prefixText: '₹ ',
-                        prefixIcon: Icon(Icons.currency_rupee),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    ElevatedButton(
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: AppTheme.primaryGreen,
-                            content: Text('Rate updated to ₹${_rateController.text} / Tank!'),
-                          ),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppTheme.primaryGreen,
-                        minimumSize: const Size.fromHeight(42),
-                      ),
-                      child: const Text('Save Rate Changes'),
-                    ),
-                  ],
+                    );
+                  },
+                  icon: const Icon(Icons.switch_account_outlined),
+                  label: const Text('Switch Role (Pilot / Officer / Owner)'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primaryGreen,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
+                const SizedBox(height: 20),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppTheme.borderLight),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Billing Rates Configuration (Admin/Owner)',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textDark,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Set standard rate used to calculate revenue and farmer billing tickets.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppTheme.textMuted,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      TextField(
+                        controller: _rateController,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                          labelText: 'Standard Rate per Tank (₹)',
+                          prefixText: '₹ ',
+                          prefixIcon: Icon(Icons.currency_rupee),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      ElevatedButton(
+                        onPressed: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              backgroundColor: AppTheme.primaryGreen,
+                              content: Text(
+                                'Rate updated to ₹${_rateController.text} / Tank!',
+                              ),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppTheme.primaryGreen,
+                          minimumSize: const Size.fromHeight(42),
+                        ),
+                        child: const Text('Save Rate Changes'),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
 
               // MongoDB Backend Connection Config
               Container(

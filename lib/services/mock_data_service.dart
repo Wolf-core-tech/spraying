@@ -10,7 +10,7 @@ class MockDataService {
     const UserModel(
       id: 'pilot-1',
       name: 'Rajesh K.',
-      email: 'rajesh.pilot@agrisolutions.com',
+      email: 'pilot.rajesh@agrisolutions.com',
       role: 'pilot',
       phone: '+91 98765 43210',
     ),

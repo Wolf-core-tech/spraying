@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const dotenv = require('dotenv');
+const path = require('path');
 const connectDB = require('./config/db');
 
 // Load environment variables
@@ -16,6 +17,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Health check endpoint for Flutter app & MongoDB Compass check
 app.get('/api/health', (req, res) => {
@@ -31,6 +33,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/missions', require('./routes/missionRoutes'));
 app.use('/api/billing', require('./routes/billingRoutes'));
+app.use('/api/uploads', require('./routes/uploadRoutes'));
 
 // 404 handler
 app.use((req, res) => {

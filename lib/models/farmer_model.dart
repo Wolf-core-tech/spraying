@@ -47,6 +47,8 @@ class FarmerModel {
   double completedAcres;
   int completedTanks;
   bool isCompleted;
+  String? pendingReason;
+  DateTime? completedAt;
   GeotagPhoto? geotagPhoto;
 
   FarmerModel({
@@ -58,6 +60,8 @@ class FarmerModel {
     this.completedAcres = 0,
     this.completedTanks = 0,
     this.isCompleted = false,
+    this.pendingReason,
+    this.completedAt,
     this.geotagPhoto,
   });
 
@@ -71,6 +75,10 @@ class FarmerModel {
       completedAcres: (json['completedAcres'] as num?)?.toDouble() ?? 0.0,
       completedTanks: (json['completedTanks'] as num?)?.toInt() ?? 0,
       isCompleted: json['isCompleted'] ?? false,
+      pendingReason: json['pendingReason'],
+      completedAt: json['completedAt'] is String
+          ? DateTime.tryParse(json['completedAt'] as String)
+          : null,
       geotagPhoto: json['geotagPhoto'] != null
           ? GeotagPhoto.fromJson(json['geotagPhoto'])
           : null,
@@ -87,6 +95,8 @@ class FarmerModel {
       'completedAcres': completedAcres,
       'completedTanks': completedTanks,
       'isCompleted': isCompleted,
+      'pendingReason': pendingReason,
+      'completedAt': completedAt?.toIso8601String(),
       'geotagPhoto': geotagPhoto?.toJson(),
     };
   }

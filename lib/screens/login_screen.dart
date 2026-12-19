@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
-import 'role_selection_screen.dart';
+import 'owner_monthly_overview_screen.dart';
+import 'pilot_dashboard_screen.dart';
+import 'task_assignment_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -10,8 +13,11 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _emailController = TextEditingController(text: 'pilot.rajesh@agrisolutions.com');
+  final _emailController = TextEditingController(
+    text: 'pilot.rajesh@agrisolutions.com',
+  );
   final _passwordController = TextEditingController(text: '••••••••');
+  String _selectedRole = 'Pilot';
   bool _rememberMe = true;
   bool _obscurePassword = true;
 
@@ -23,9 +29,23 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onLogin() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const RoleSelectionScreen()),
-    );
+    final Widget destination;
+    switch (_selectedRole) {
+      case 'Field Officer':
+      case 'Sales Officer':
+        destination = TaskAssignmentScreen(role: _selectedRole);
+      case 'Owner / Admin':
+        destination = const OwnerMonthlyOverviewScreen();
+      case 'Pilot':
+        destination = PilotDashboardScreen(
+          pilotEmail: _emailController.text.trim(),
+        );
+      default:
+        throw StateError('Unsupported login role: $_selectedRole');
+    }
+
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => destination));
   }
 
   @override
@@ -49,7 +69,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       decoration: BoxDecoration(
                         color: AppTheme.primaryGreen.withOpacity(0.12),
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppTheme.primaryGreen, width: 2),
+                        border: Border.all(
+                          color: AppTheme.primaryGreen,
+                          width: 2,
+                        ),
                       ),
                       child: const Center(
                         child: Icon(
@@ -84,15 +107,55 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 4),
                     const Text(
                       'Agri-Drone Operations & Mission Management',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppTheme.textMuted,
-                      ),
+                      style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 36),
+
+              const Text(
+                'Role',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppTheme.textDark,
+                ),
+              ),
+              const SizedBox(height: 6),
+              DropdownButtonFormField<String>(
+                initialValue: _selectedRole,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(
+                    Icons.badge_outlined,
+                    color: AppTheme.textMuted,
+                    size: 20,
+                  ),
+                ),
+                items: const [
+                  DropdownMenuItem(value: 'Pilot', child: Text('Pilot')),
+                  DropdownMenuItem(
+                    value: 'Field Officer',
+                    child: Text('Field Officer'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Sales Officer',
+                    child: Text('Sales Officer'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Owner / Admin',
+                    child: Text('Owner / Admin'),
+                  ),
+                ],
+                onChanged: (role) {
+                  if (role != null) {
+                    setState(() {
+                      _selectedRole = role;
+                    });
+                  }
+                },
+              ),
+              const SizedBox(height: 18),
 
               // Email Input
               const Text(
@@ -109,7 +172,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
                   hintText: 'Enter your email address',
-                  prefixIcon: Icon(Icons.email_outlined, color: AppTheme.textMuted, size: 20),
+                  prefixIcon: Icon(
+                    Icons.email_outlined,
+                    color: AppTheme.textMuted,
+                    size: 20,
+                  ),
                 ),
               ),
               const SizedBox(height: 18),
@@ -129,10 +196,16 @@ class _LoginScreenState extends State<LoginScreen> {
                 obscureText: _obscurePassword,
                 decoration: InputDecoration(
                   hintText: 'Enter your password',
-                  prefixIcon: const Icon(Icons.lock_outline, color: AppTheme.textMuted, size: 20),
+                  prefixIcon: const Icon(
+                    Icons.lock_outline,
+                    color: AppTheme.textMuted,
+                    size: 20,
+                  ),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                      _obscurePassword
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
                       color: AppTheme.textMuted,
                       size: 20,
                     ),
@@ -171,14 +244,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(width: 8),
                       const Text(
                         'Remember Me',
-                        style: TextStyle(fontSize: 12, color: AppTheme.textDark),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppTheme.textDark,
+                        ),
                       ),
                     ],
                   ),
                   GestureDetector(
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Password reset link sent to registered email')),
+                        const SnackBar(
+                          content: Text(
+                            'Password reset link sent to registered email',
+                          ),
+                        ),
                       );
                     },
                     child: const Text(
@@ -240,7 +320,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Text(
                       'or',
-                      style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+                      style: TextStyle(
+                        color: Colors.grey.shade500,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
                   const Expanded(child: Divider(color: AppTheme.borderLight)),
@@ -251,7 +334,11 @@ class _LoginScreenState extends State<LoginScreen> {
               // SSO Button
               OutlinedButton.icon(
                 onPressed: _onLogin,
-                icon: const Icon(Icons.security, color: AppTheme.primaryGreen, size: 20),
+                icon: const Icon(
+                  Icons.security,
+                  color: AppTheme.primaryGreen,
+                  size: 20,
+                ),
                 label: const Text(
                   'SSO (Single Sign-On)',
                   style: TextStyle(

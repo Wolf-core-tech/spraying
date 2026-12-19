@@ -62,7 +62,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 BottomNavigationBarItem(
                   icon: Icon(Icons.bar_chart_outlined),
                   activeIcon: Icon(Icons.bar_chart),
-                  label: 'Reports',
+                  label: 'Logs',
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(Icons.person_outline),

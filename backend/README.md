@@ -68,11 +68,17 @@ http://localhost:5000/api/health
 |---|---|---|
 | `GET` | `/api/health` | Backend status & MongoDB check |
 | `POST` | `/api/auth/login` | Authenticate / select user role |
-| `GET` | `/api/missions` | Get all assigned drone missions |
+| `GET` | `/api/missions?pilotEmail=...` | Get missions assigned to the pilot matching the email |
 | `POST` | `/api/missions` | Create new mission ticket (Field Officer) |
-| `POST` | `/api/missions/:missionId/farmers/:farmerId/log` | Submit geotagged spray log & photos |
+| `POST` | `/api/missions/:missionId/farmers/:farmerId/log` | Save task completion metrics or a pending status with its required reason |
+| `POST` | `/api/uploads/geotag` | Upload a geotagged PNG photo |
+| `POST` | `/api/missions/:missionId/report` | Save completed mission summary addressed to SO, FO, and Admin roles |
 | `GET` | `/api/billing/overview?month=October 2025` | Get monthly tanks, revenue & billing table |
 | `POST` | `/api/billing/rate` | Update rate per tank (Admin/Owner) |
+
+Uploaded arrival photos are stored by the backend under `backend/uploads/` and served from `/uploads/`. Pilot daily and monthly logs are calculated from the missions returned for the pilot email supplied by the app, including completed acres, tanks used, planned tank count, per-tank rate, and tank-based earnings. Completion reports are saved in the mission's `completionReports` list with recipient roles `sales_officer`, `field_officer`, `owner_admin`, and `admin`, and are included in `GET /api/missions`. This role-targeted backend record is the current delivery mechanism; email and push notifications are not configured.
+
+The pilot email query is a demo scoping mechanism, not authentication. The app does not currently have server-verified login tokens, so production access control must authenticate the caller and authorize mission access on every endpoint.
 
 ---
 
@@ -80,3 +86,4 @@ http://localhost:5000/api/health
 - If running Flutter on **Android Emulator**, the app connects via `http://10.0.2.2:5000/api`.
 - If running on **Windows / Chrome / iOS Simulator**, it connects via `http://localhost:5000/api`.
 - You can change and test this URL anytime inside the app under **Profile & Settings** > **MongoDB Compass Backend** > **Test Connection & Sync**.
+- Enable **Live Backend** in Profile & Settings to upload arrival photos and submit pilot reports; local demo mode does not transmit mission data.
